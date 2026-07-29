@@ -1,3 +1,48 @@
-<p>
-  crear-venta works!
-</p>
+<div class="venta-container">
+  <h1>Crear venta</h1>
+
+  <p class="error" *ngIf="errorMsg">{{ errorMsg }}</p>
+
+  <section class="form-section">
+    <label for="customer">Cliente</label>
+    <select id="customer" [(ngModel)]="selectedCustomerId">
+      <option [ngValue]="undefined">-- Selecciona un cliente --</option>
+      <option *ngFor="let customer of customers" [ngValue]="customer.customerId">
+        {{ customer.name }}
+      </option>
+    </select>
+  </section>
+
+  <section class="form-section">
+    <label for="product">Producto</label>
+    <select id="product" [(ngModel)]="selectedProductId">
+      <option [ngValue]="undefined">-- Selecciona un producto --</option>
+      <option *ngFor="let product of products" [ngValue]="product.productId">
+        {{ product.name }} - {{ product.price | number:'1.2-2' }}
+      </option>
+    </select>
+
+    <label for="quantity">Cantidad</label>
+    <input id="quantity" type="number" min="1" [(ngModel)]="selectedQuantity">
+
+    <button type="button" (click)="addToCart()">Agregar al carrito</button>
+  </section>
+
+  <section class="cart-section">
+    <h2>Carrito</h2>
+    <p *ngIf="cart.length === 0">El carrito está vacío.</p>
+    <ul *ngIf="cart.length > 0">
+      <li *ngFor="let item of cart">
+        {{ getProductName(item.productId) }} x {{ item.quantity }}
+      </li>
+    </ul>
+    <p class="total">Total: {{ total | number:'1.2-2' }}</p>
+  </section>
+
+  <button type="button" class="save-btn" (click)="guardar()">Guardar venta</button>
+
+  <div class="saved-info" *ngIf="savedSaleId">
+    <p>Venta guardada con id: {{ savedSaleId }}</p>
+    <a [routerLink]="['/sales', savedSaleId]">Ver detalle de la venta</a>
+  </div>
+</div>
