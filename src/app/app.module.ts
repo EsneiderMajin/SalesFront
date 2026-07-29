@@ -3,10 +3,14 @@ import { NgModule } from '@angular/core';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
+import { CrearVentaComponent } from './features/crear-venta/crear-venta.component';
+import { DetalleVentaComponent } from './features/detalle-venta/detalle-venta.component';
 
 @NgModule({
   declarations: [
-    AppComponent
+    AppComponent,
+    CrearVentaComponent,
+    DetalleVentaComponent
   ],
   imports: [
     BrowserModule,
